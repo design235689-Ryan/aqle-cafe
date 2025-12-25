@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AqLe 咖啡店 - 行動網頁小卡</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #fdf6e3;
+            color: #5d4037;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .cafe-card {
+            border-radius: 30px;
+            box-shadow: 0 10px 25px rgba(93, 64, 55, 0.1);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center p-4">
+
+    <!-- 品牌頂部 -->
+    <div class="w-full max-w-md text-center my-6">
+        <div class="inline-block p-4 bg-white rounded-full shadow-sm mb-3">
+            <svg class="w-12 h-12 text-orange-400" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M2 21h18v-2H2M20 8h-2V5h2m0-2H4v10a4 4 0 0 0 4 4h6a4 4 0 0 0 4-4v-3h2a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"/>
+            </svg>
+        </div>
+        <h1 class="text-2xl font-bold tracking-wider">AqLe 咖啡店</h1>
+        <p class="text-sm text-stone-500 mt-1">每一口都是暖心的時光</p>
+    </div>
+
+    <!-- 導覽切換 -->
+    <nav class="w-full max-w-md flex justify-around bg-white/60 backdrop-blur-md rounded-2xl p-1 mb-6 sticky top-4 z-10 shadow-sm border border-stone-100">
+        <button onclick="showTab('menu')" id="btn-menu" class="flex-1 py-3 text-sm font-medium rounded-xl transition-all active-tab bg-orange-100 text-orange-700">價目表</button>
+        <button onclick="showTab('booking')" id="btn-booking" class="flex-1 py-3 text-sm font-medium rounded-xl transition-all text-stone-400">預約</button>
+        <button onclick="showTab('faq')" id="btn-faq" class="flex-1 py-3 text-sm font-medium rounded-xl transition-all text-stone-400">常見問題</button>
+        <button onclick="showTab('map')" id="btn-map" class="flex-1 py-3 text-sm font-medium rounded-xl transition-all text-stone-400">路線圖</button>
+    </nav>
+
+    <!-- 分頁內容 -->
+    <main class="w-full max-w-md">
+        
+        <!-- 價目表分頁 -->
+        <section id="menu" class="tab-content active space-y-4">
+            <div class="bg-white p-6 cafe-card">
+                <h3 class="text-lg font-bold mb-4 border-l-4 border-orange-300 pl-3">經典咖啡</h3>
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <p class="font-medium">AqLe 特調拿鐵</p>
+                            <p class="text-xs text-stone-400">濃郁鮮乳與莊園豆的平衡</p>
+                        </div>
+                        <span class="text-orange-600 font-bold">$100</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <p class="font-medium">手沖黑咖啡</p>
+                            <p class="text-xs text-stone-400">帶有花果香氣的純淨感</p>
+                        </div>
+                        <span class="text-orange-600 font-bold">$60</span>
+                    </div>
+                </div>
+                
+                <h3 class="text-lg font-bold mt-8 mb-4 border-l-4 border-orange-300 pl-3">茶飲與甜點</h3>
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <p class="font-medium">果茶</p>
+                            <p class="text-xs text-stone-400">清新甘甜，暖心必點</p>
+                        </div>
+                        <span class="text-orange-600 font-bold">$100</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <p class="font-medium">伯爵歐蕾</p>
+                            <p class="text-xs text-stone-400">低咖啡因的高雅氣息</p>
+                        </div>
+                        <span class="text-orange-600 font-bold">$110</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 預約分頁 -->
+        <section id="booking" class="tab-content space-y-4">
+            <div class="bg-white p-6 cafe-card">
+                <h3 class="text-lg font-bold mb-4">預約須知</h3>
+                <ul class="text-sm text-stone-600 space-y-2 list-disc pl-4 leading-relaxed">
+                    <li>內用低消為每人一項飲品。</li>
+                    <li>週末用餐時間為 90 分鐘。</li>
+                    <li>提供免費 Wi-Fi 與插座。</li>
+                    <li>歡迎寵物入內（請繫牽繩）。</li>
+                </ul>
+                <div class="mt-8">
+                    <button class="w-full bg-orange-400 hover:bg-orange-500 text-white font-bold py-4 rounded-2xl shadow-lg shadow-orange-200 transition-transform active:scale-95">
+                        立即進行線上預約
+                    </button>
+                    <p class="text-center text-xs text-stone-400 mt-4 italic">※ 預約將保留 10 分鐘，逾時視同放棄</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 常見問題分頁 -->
+        <section id="faq" class="tab-content space-y-3">
+            <div class="bg-white p-5 rounded-2xl border border-stone-100">
+                <p class="font-bold text-orange-700">Q: 可以帶電腦來辦公嗎？</p>
+                <p class="text-sm text-stone-600 mt-1">平日不限時，非常歡迎您來這裡工作或閱讀！</p>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border border-stone-100">
+                <p class="font-bold text-orange-700">Q: 咖啡豆可以購買嗎？</p>
+                <p class="text-sm text-stone-600 mt-1">現場皆有販售自家烘焙的咖啡豆及掛耳包，歡迎洽詢櫃台。</p>
+            </div>
+        </section>
+
+        <!-- 路線圖分頁 -->
+        <section id="map" class="tab-content space-y-4">
+            <div class="bg-white p-6 cafe-card">
+                <div class="w-full h-48 bg-stone-100 rounded-2xl flex items-center justify-center text-stone-400 overflow-hidden mb-4">
+                    <!-- 模擬地圖區 -->
+                    <div class="text-center">
+                        <svg class="w-8 h-8 mx-auto mb-2 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"></path>
+                        </svg>
+                        <p class="text-xs">105臺北市松山區南京東路五段251巷46弄17號</p>
+                    </div>
+                </div>
+                <div class="space-y-4">
+                    <div>
+                        <h4 class="font-bold text-sm">如何到達</h4>
+                        <p class="text-sm text-stone-600">捷運「南京三民站」2 號出口，步行約 5 分鐘即可抵達。</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm">營業時間</h4>
+                        <p class="text-sm text-stone-600">週一至週日 07:00 - 19:00 </p>
+                    </div>
+                    <button class="w-full border-2 border-stone-200 text-stone-600 py-3 rounded-xl text-sm font-medium">
+                        開啟 Google 地圖導航
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="mt-12 mb-8 text-center text-xs text-stone-400">
+        &copy; 2024 AqLe Cafe All Rights Reserved.
+    </footer>
+
+    <script>
+        function showTab(tabId) {
+            // 隱藏所有分頁
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active'));
+            
+            // 顯示選擇的分頁
+            document.getElementById(tabId).classList.add('active');
+            
+            // 更新按鈕樣式
+            const buttons = document.querySelectorAll('nav button');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-orange-100', 'text-orange-700');
+                btn.classList.add('text-stone-400');
+            });
+            
+            const activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.classList.remove('text-stone-400');
+            activeBtn.classList.add('bg-orange-100', 'text-orange-700');
+        }
+    </script>
+</body>
+</html>
