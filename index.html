@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-TW" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ryan 虛擬娛樂 | 極致未來科技與奢華品味</title>
+    <title>Ryan虛擬娛樂 | 極致未來科技</title>
     
     <!-- 核心庫導入 -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -11,355 +11,338 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
     <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Noto+Sans+TC:wght@300;400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: '#00f2ff',
+                        neon: '#bc13fe',
+                        darkBg: '#050505',
+                    },
+                    fontFamily: {
+                        orbitron: ['Orbitron', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
 
     <style>
-        :root {
-            --neon-cyan: #00f3ff;
-            --neon-purple: #bc00ff;
-            --bg-dark: #050505;
-        }
-
         body {
-            background-color: var(--bg-dark);
+            background-color: #050505;
             color: #ffffff;
-            font-family: 'Noto Sans TC', sans-serif;
             overflow-x: hidden;
-            cursor: none;
+            font-family: 'Inter', sans-serif;
         }
 
-        h1, h2, .font-orbitron {
-            font-family: 'Orbitron', sans-serif;
-            letter-spacing: 2px;
-        }
-
-        /* 雜訊紋理層 */
-        .noise-overlay {
+        /* 噪點紋理層 */
+        .noise::before {
+            content: "";
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: url('https://grainy-gradients.vercel.app/noise.svg');
+            pointer-events: none;
             opacity: 0.05;
-            pointer-events: none;
             z-index: 9999;
+            background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIj48ZmlsdGVyIGlkPSJuIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iMC42NSIgbnVtT2N0YXZlcz0iMyIgc3RpdGNoVGlsZXM9InN0aXRjaCIvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbHRlcj0idXJsKCNuKSIvPjwvc3ZnPg==');
         }
 
-        /* 自訂游標 */
-        #custom-cursor {
-            position: fixed;
-            width: 20px;
-            height: 20px;
-            background: var(--neon-cyan);
-            border-radius: 50%;
-            pointer-events: none;
-            z-index: 10000;
-            mix-blend-mode: difference;
-            transition: transform 0.1s ease;
-        }
-
-        /* 磨砂玻璃效果 */
-        .glass-card {
+        /* 磨砂玻璃 */
+        .glass {
             background: rgba(255, 255, 255, 0.03);
-            backdrop-filter: blur(15px);
+            backdrop-filter: blur(12px);
             border: 1px solid rgba(255, 255, 255, 0.1);
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
 
         /* 1px 邊框光束動畫 (Border Beam) */
         .border-beam {
             position: relative;
+            border-radius: 12px;
             overflow: hidden;
         }
         .border-beam::after {
             content: "";
             position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
-            border: 1px solid transparent;
-            background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent) border-box;
-            mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
-            mask-composite: exclude;
-            background-size: 200% 100%;
-            animation: beam 3s linear infinite;
-        }
-
-        @keyframes beam {
-            0% { background-position: 200% 0; }
-            100% { background-position: -200% 0; }
-        }
-
-        /* 按鈕磁吸與霓虹效果 */
-        .btn-neon {
-            position: relative;
-            background: transparent;
-            border: 1px solid var(--neon-cyan);
-            color: var(--neon-cyan);
-            overflow: hidden;
-            transition: all 0.3s;
-            text-transform: uppercase;
-            font-weight: 700;
-        }
-        .btn-neon:hover {
-            background: var(--neon-cyan);
-            color: #000;
-            box-shadow: 0 0 30px var(--neon-cyan);
-        }
-
-        /* Three.js Canvas 容器 */
-        #hero-canvas {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: conic-gradient(from 0deg, transparent 70%, #00f2ff 100%);
+            animation: rotate 4s linear infinite;
             z-index: -1;
         }
+        .border-beam-inner {
+            background: #0a0a0a;
+            height: 100%; width: 100%;
+            border-radius: 11px;
+            padding: 2rem;
+        }
 
-        .scroll-indicator {
-            animation: bounce 2s infinite;
+        @keyframes rotate {
+            100% { transform: rotate(360deg); }
         }
-        @keyframes bounce {
-            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
-            40% {transform: translateY(-10px);}
-            60% {transform: translateY(-5px);}
+
+        /* 霓虹字體效果 */
+        .neon-text {
+            text-shadow: 0 0 10px rgba(0, 242, 255, 0.5), 0 0 20px rgba(0, 242, 255, 0.3);
         }
+
+        /* Three.js 容器 */
+        #canvas-container {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .magnetic-wrap { display: inline-block; }
     </style>
 </head>
-<body>
-
-    <div class="noise-overlay"></div>
-    <div id="custom-cursor"></div>
+<body class="noise">
 
     <!-- 導覽列 -->
-    <nav class="fixed w-full z-50 px-8 py-6 flex justify-between items-center bg-transparent backdrop-blur-sm border-b border-white/10">
-        <div class="flex items-center gap-2">
-            <div class="w-10 h-10 bg-cyan-500 rounded-sm rotate-45 flex items-center justify-center">
-                <iconify-icon icon="eos-icons:virtual-guest" class="text-black text-2xl -rotate-45"></iconify-icon>
+    <nav class="fixed w-full z-50 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center glass rounded-2xl px-8 py-3">
+            <div class="flex items-center gap-2">
+                <iconify-icon icon="eos-icons:virtual-guest" class="text-cyber text-3xl"></iconify-icon>
+                <span class="font-orbitron font-bold text-xl tracking-tighter">RYAN <span class="text-cyber">STUDIO</span></span>
             </div>
-            <span class="text-2xl font-black tracking-tighter">RYAN<span class="text-cyan-400">VIRTUAL</span></span>
+            <div class="hidden md:flex gap-8 font-inter text-sm tracking-widest uppercase">
+                <a href="#features" class="hover:text-cyber transition">核心技術</a>
+                <a href="#vision" class="hover:text-cyber transition">未來願景</a>
+                <a href="#cta" class="hover:text-cyber transition">聯繫我們</a>
+            </div>
+            <div class="magnetic-wrap">
+                <button class="magnetic-btn bg-cyber text-black font-bold py-2 px-6 rounded-full text-sm hover:shadow-[0_0_20px_rgba(0,242,255,0.6)] transition-all">
+                    立即體驗
+                </button>
+            </div>
         </div>
-        <div class="hidden md:flex gap-10 text-sm font-medium tracking-widest uppercase">
-            <a href="#about" class="hover:text-cyan-400 transition-colors">虛擬空間</a>
-            <a href="#tech" class="hover:text-cyan-400 transition-colors">尖端技術</a>
-            <a href="#luxury" class="hover:text-cyan-400 transition-colors">尊榮服務</a>
-        </div>
-        <button class="btn-neon px-8 py-2 text-sm tracking-widest magnetic-target">
-            立即體驗
-        </button>
     </nav>
 
     <!-- Hero 區塊 -->
-    <section class="relative h-screen w-full flex items-center justify-center overflow-hidden">
-        <div id="hero-canvas"></div>
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div id="canvas-container"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-darkBg/50 to-darkBg z-[1]"></div>
         
-        <div class="container mx-auto px-6 z-10 text-center">
-            <div class="inline-block px-4 py-1 border border-cyan-500/30 bg-cyan-500/10 text-cyan-400 text-xs tracking-[0.3em] mb-6 uppercase">
-                Welcome to the Next Era
-            </div>
-            <h1 class="text-6xl md:text-9xl font-black mb-6 leading-none">
-                RYAN <br> 
-                <span class="text-transparent" style="-webkit-text-stroke: 1px #fff; opacity: 0.8;">ENTERTAINMENT</span>
+        <div class="relative z-10 text-center px-4">
+            <h1 class="font-orbitron text-5xl md:text-8xl font-black mb-6 tracking-tight hero-title">
+                RYAN <span class="text-cyber">VIRTUAL</span><br>
+                ENTERTAINMENT
             </h1>
-            <p class="text-gray-400 max-w-2xl mx-auto text-lg md:text-xl mb-10 font-light tracking-wide leading-relaxed">
-                定義未來娛樂的終極邊界。結合 <span class="text-white font-bold">極致未來科技</span> 與 <span class="text-white font-bold">賽博朋克</span> 美學，
-                為您打造一場超越現實的奢華感官盛宴。
+            <p class="font-inter text-gray-400 text-lg md:text-xl max-w-2xl mx-auto mb-10 hero-subtitle">
+                突破現實邊界，定義下一代數字娛樂場景。透過神經網絡與極致感官技術，將想像力具象化。
             </p>
-            <div class="flex flex-col md:flex-row gap-6 justify-center items-center">
-                <button class="btn-neon px-12 py-4 text-lg tracking-widest group relative">
-                    開啟虛擬之門
-                </button>
-                <div class="flex items-center gap-4 text-gray-500">
-                    <div class="h-[1px] w-12 bg-gray-700"></div>
-                    <span class="text-xs uppercase tracking-tighter">探索高端數位生活</span>
-                </div>
+            <div class="magnetic-wrap hero-cta opacity-0">
+                <a href="#features" class="inline-block border border-cyber text-cyber px-10 py-4 rounded-sm font-orbitron tracking-widest hover:bg-cyber hover:text-black transition-all duration-500">
+                    ENTER THE METAVERSE
+                </a>
             </div>
         </div>
 
-        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 scroll-indicator">
-            <iconify-icon icon="ph:mouse-simple-thin" class="text-3xl text-cyan-500/50"></iconify-icon>
-        </div>
+        <!-- 裝飾背景圖 -->
+        <img src="https://images.unsplash.com/photo-1614728263952-84ea256f9679?auto=format&fit=crop&q=80&w=2000" 
+             alt="Future Tech Background" 
+             class="absolute inset-0 w-full h-full object-cover opacity-20 z-0">
     </section>
 
-    <!-- 價值主張區 (3張卡片) -->
-    <section id="tech" class="py-32 relative bg-[#080808]">
-        <div class="container mx-auto px-6 relative z-10">
+    <!-- 核心價值區塊 -->
+    <section id="features" class="relative py-24 px-6 bg-darkBg">
+        <div class="max-w-7xl mx-auto">
             <div class="mb-20">
-                <h2 class="text-4xl font-bold mb-4">核心價值<span class="text-cyan-500">.</span></h2>
-                <div class="h-1 w-20 bg-cyan-500"></div>
+                <h2 class="font-orbitron text-4xl font-bold mb-4 neon-text">CORE SYSTEMS</h2>
+                <div class="h-1 w-24 bg-cyber"></div>
             </div>
 
-            <div class="grid md:grid-cols-3 gap-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                 <!-- 卡片 1 -->
-                <div class="glass-card border-beam p-10 group hover:-translate-y-4">
-                    <div class="mb-8 overflow-hidden rounded-lg h-48">
-                        <img src="https://images.unsplash.com/photo-1614850523296-d8c1af93d400?q=80&w=2070&auto=format&fit=crop" alt="Future Tech" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                <div class="border-beam card-reveal">
+                    <div class="border-beam-inner flex flex-col h-full">
+                        <iconify-icon icon="solar:cpu-bold-duotone" class="text-5xl text-cyber mb-6"></iconify-icon>
+                        <h3 class="font-orbitron text-xl mb-4 text-white">超導計算架構</h3>
+                        <p class="text-gray-400 leading-relaxed flex-grow">
+                            採用 2nm 工藝神經元晶片，實現 0.001ms 延遲的即時動作捕捉與渲染。
+                        </p>
+                        <div class="mt-8 flex items-center gap-2 text-cyber text-sm font-bold tracking-widest">
+                            READ MORE <iconify-icon icon="ph:arrow-right-bold"></iconify-icon>
+                        </div>
                     </div>
-                    <iconify-icon icon="solar:cpu-bold-duotone" class="text-5xl text-cyan-400 mb-6"></iconify-icon>
-                    <h3 class="text-2xl font-bold mb-4">極致未來科技</h3>
-                    <p class="text-gray-400 leading-relaxed font-light">搭載最先進的虛擬實境引擎，1:1 還原真實物理反饋，讓數位世界與肉身感官完美交融。</p>
                 </div>
 
                 <!-- 卡片 2 -->
-                <div class="glass-card border-beam p-10 group hover:-translate-y-4" style="animation-delay: 0.2s;">
-                    <div class="mb-8 overflow-hidden rounded-lg h-48">
-                        <img src="https://images.unsplash.com/photo-1605810230434-7631ac76ec81?q=80&w=2070&auto=format&fit=crop" alt="Luxury Experience" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                <div class="border-beam card-reveal">
+                    <div class="border-beam-inner flex flex-col h-full">
+                        <iconify-icon icon="solar:globus-bold-duotone" class="text-5xl text-neon mb-6"></iconify-icon>
+                        <h3 class="font-orbitron text-xl mb-4 text-white">多維虛擬場景</h3>
+                        <p class="text-gray-400 leading-relaxed flex-grow">
+                            結合全球伺服器陣列，支援萬人同屏、具備真實物理反饋的沉浸式宇宙。
+                        </p>
+                        <div class="mt-8 flex items-center gap-2 text-neon text-sm font-bold tracking-widest">
+                            READ MORE <iconify-icon icon="ph:arrow-right-bold"></iconify-icon>
+                        </div>
                     </div>
-                    <iconify-icon icon="solar:crown-bold-duotone" class="text-5xl text-purple-500 mb-6"></iconify-icon>
-                    <h3 class="text-2xl font-bold mb-4">奢華數位品味</h3>
-                    <p class="text-gray-400 leading-relaxed font-light">專為層峰人士定製的私人虛擬行宮。從數位藝術收藏到全息社交晚宴，定義新時代的尊榮。</p>
                 </div>
 
                 <!-- 卡片 3 -->
-                <div class="glass-card border-beam p-10 group hover:-translate-y-4" style="animation-delay: 0.4s;">
-                    <div class="mb-8 overflow-hidden rounded-lg h-48">
-                        <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=2070&auto=format&fit=crop" alt="Cyberpunk Aesthetic" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                <div class="border-beam card-reveal">
+                    <div class="border-beam-inner flex flex-col h-full">
+                        <iconify-icon icon="solar:shield-keyhole-bold-duotone" class="text-5xl text-white mb-6"></iconify-icon>
+                        <h3 class="font-orbitron text-xl mb-4 text-white">生物加密身份</h3>
+                        <p class="text-gray-400 leading-relaxed flex-grow">
+                            基於 DNA 序列的區塊鏈存取權限，確保您的虛擬資產獲得絕對安全保障。
+                        </p>
+                        <div class="mt-8 flex items-center gap-2 text-white text-sm font-bold tracking-widest">
+                            READ MORE <iconify-icon icon="ph:arrow-right-bold"></iconify-icon>
+                        </div>
                     </div>
-                    <iconify-icon icon="solar:ghost-bold-duotone" class="text-5xl text-cyan-400 mb-6"></iconify-icon>
-                    <h3 class="text-2xl font-bold mb-4">賽博朋克美學</h3>
-                    <p class="text-gray-400 leading-relaxed font-light">霓虹、雨夜、數據流。我們不只是重現風格，我們正在創造一個可以被觸摸的未來神話。</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 最終吸引區 -->
-    <section class="py-40 relative overflow-hidden">
-        <div class="absolute inset-0 z-0">
-            <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=2071&auto=format&fit=crop" alt="CTA Background" class="w-full h-full object-cover opacity-20">
-            <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black"></div>
+    <!-- 中間大圖裝飾區 -->
+    <section id="vision" class="h-[60vh] relative overflow-hidden group">
+        <img src="https://images.unsplash.com/photo-1592470520999-1293223e717d?auto=format&fit=crop&q=80&w=2000" 
+             class="w-full h-full object-cover scale-110 group-hover:scale-100 transition duration-1000">
+        <div class="absolute inset-0 bg-darkBg/60 flex items-center justify-center">
+            <div class="text-center px-6">
+                <h2 class="font-orbitron text-3xl md:text-5xl font-black italic tracking-widest mb-4">"THE REALITY IS OBSOLETE"</h2>
+                <p class="font-inter text-cyber tracking-[0.3em]">RYAN VIRTUAL ENTERTAINMENT — 2026</p>
+            </div>
         </div>
-        
-        <div class="container mx-auto px-6 relative z-10 text-center">
-            <h2 class="text-5xl md:text-7xl font-black mb-8">預見您的 <span class="text-cyan-400">第二人生</span></h2>
-            <p class="text-xl text-gray-300 mb-12 max-w-xl mx-auto">
-                目前的席位僅限受邀用戶。準備好跨越現實的邊界了嗎？
+    </section>
+
+    <!-- 底部行動區 -->
+    <section id="cta" class="py-32 px-6 relative">
+        <div class="max-w-4xl mx-auto glass rounded-[3rem] p-12 md:p-20 text-center relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-cyber to-transparent"></div>
+            
+            <h2 class="font-orbitron text-4xl md:text-6xl font-black mb-8">準備好進化了嗎？</h2>
+            <p class="text-gray-400 mb-12 text-lg">
+                現在加入 Ryan 虛擬娛樂優先測試計畫，首批體驗未來科技的震撼。
             </p>
-            <button class="btn-neon px-16 py-6 text-2xl tracking-[0.2em] magnetic-target">
-                立即體驗
-            </button>
+            
+            <div class="magnetic-wrap">
+                <button class="bg-white text-black px-12 py-5 rounded-full font-bold text-lg hover:bg-cyber hover:scale-110 transition-all duration-300">
+                    立即體驗系統
+                </button>
+            </div>
         </div>
     </section>
 
     <!-- 頁尾 -->
-    <footer class="py-12 border-t border-white/10 bg-black">
-        <div class="container mx-auto px-6 flex flex-col md:row justify-between items-center gap-8">
+    <footer class="py-12 px-6 border-t border-white/10">
+        <div class="max-w-7xl mx-auto flex flex-col md:row justify-between items-center gap-8">
             <div class="flex items-center gap-2">
-                <span class="text-xl font-black">RYAN<span class="text-cyan-400">VIRTUAL</span></span>
+                <iconify-icon icon="eos-icons:virtual-guest" class="text-cyber text-2xl"></iconify-icon>
+                <span class="font-orbitron font-bold">RYAN STUDIO</span>
             </div>
-            <div class="flex gap-8 text-gray-500">
-                <iconify-icon icon="ri:instagram-line" class="text-2xl hover:text-white cursor-pointer"></iconify-icon>
-                <iconify-icon icon="ri:twitter-x-line" class="text-2xl hover:text-white cursor-pointer"></iconify-icon>
-                <iconify-icon icon="ri:discord-line" class="text-2xl hover:text-white cursor-pointer"></iconify-icon>
+            <div class="flex gap-6 text-gray-500">
+                <iconify-icon icon="ri:instagram-fill" class="text-2xl hover:text-white cursor-pointer"></iconify-icon>
+                <iconify-icon icon="ri:twitter-x-fill" class="text-2xl hover:text-white cursor-pointer"></iconify-icon>
+                <iconify-icon icon="ri:discord-fill" class="text-2xl hover:text-white cursor-pointer"></iconify-icon>
             </div>
-            <p class="text-gray-600 text-sm">© 2024 Ryan Virtual Entertainment. All rights reserved.</p>
+            <p class="text-gray-600 text-xs font-inter">© 2024 Ryan Virtual Entertainment. All rights reserved.</p>
         </div>
     </footer>
 
+    <!-- 腳本執行 -->
     <script>
-        // --- Three.js 背景邏輯 ---
-        const initThree = () => {
-            const container = document.getElementById('hero-canvas');
-            const scene = new THREE.Scene();
-            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-            const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        // 1. Three.js 背景動畫
+        const container = document.getElementById('canvas-container');
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        container.appendChild(renderer.domElement);
+
+        const geometry = new THREE.IcosahedronGeometry(2, 1);
+        const material = new THREE.MeshBasicMaterial({ 
+            color: 0x00f2ff, 
+            wireframe: true,
+            transparent: true,
+            opacity: 0.3
+        });
+        const sphere = new THREE.Mesh(geometry, material);
+        scene.add(sphere);
+
+        // 加入點狀粒子
+        const ptsGeom = new THREE.BufferGeometry();
+        const ptsCount = 1500;
+        const ptsArr = new Float32Array(ptsCount * 3);
+        for(let i=0; i<ptsCount*3; i++) ptsArr[i] = (Math.random() - 0.5) * 10;
+        ptsGeom.setAttribute('position', new THREE.BufferAttribute(ptsArr, 3));
+        const ptsMat = new THREE.PointsMaterial({ size: 0.015, color: 0xbc13fe });
+        const points = new THREE.Points(ptsGeom, ptsMat);
+        scene.add(points);
+
+        camera.position.z = 5;
+
+        // 滑鼠互動
+        let mouseX = 0, mouseY = 0;
+        document.addEventListener('mousemove', (e) => {
+            mouseX = (e.clientX - window.innerWidth / 2) / 100;
+            mouseY = (e.clientY - window.innerHeight / 2) / 100;
+        });
+
+        function animate() {
+            requestAnimationFrame(animate);
+            sphere.rotation.y += 0.002;
+            sphere.rotation.x += 0.001;
+            points.rotation.y -= 0.001;
             
+            sphere.position.x += (mouseX - sphere.position.x) * 0.05;
+            sphere.position.y += (-mouseY - sphere.position.y) * 0.05;
+            
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        // 視窗縮放調整
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
             renderer.setSize(window.innerWidth, window.innerHeight);
-            container.appendChild(renderer.domElement);
+        });
 
-            // 創建粒子雲
-            const geometry = new THREE.BufferGeometry();
-            const vertices = [];
-            for (let i = 0; i < 5000; i++) {
-                vertices.push(
-                    Math.random() * 2000 - 1000,
-                    Math.random() * 2000 - 1000,
-                    Math.random() * 2000 - 1000
-                );
-            }
-            geometry.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
-            const material = new THREE.PointsMaterial({ color: 0x00f3ff, size: 2, transparent: true, opacity: 0.5 });
-            const points = new THREE.Points(geometry, material);
-            scene.add(points);
-
-            // 創建線條幾何體
-            const wireGeometry = new THREE.IcosahedronGeometry(10, 1);
-            const wireMaterial = new THREE.MeshBasicMaterial({ color: 0xbc00ff, wireframe: true, transparent: true, opacity: 0.1 });
-            const sphere = new THREE.Mesh(wireGeometry, wireMaterial);
-            scene.add(sphere);
-
-            camera.position.z = 15;
-
-            // 滑鼠追蹤
-            let mouseX = 0, mouseY = 0;
-            document.addEventListener('mousemove', (e) => {
-                mouseX = (e.clientX - window.innerWidth / 2) / 100;
-                mouseY = (e.clientY - window.innerHeight / 2) / 100;
-            });
-
-            const animate = () => {
-                requestAnimationFrame(animate);
-                points.rotation.y += 0.001;
-                sphere.rotation.x += 0.005;
-                sphere.rotation.y += 0.005;
-
-                camera.position.x += (mouseX - camera.position.x) * 0.05;
-                camera.position.y += (-mouseY - camera.position.y) * 0.05;
-                camera.lookAt(scene.position);
-
-                renderer.render(scene, camera);
-            };
-            animate();
-
-            window.addEventListener('resize', () => {
-                camera.aspect = window.innerWidth / window.innerHeight;
-                camera.updateProjectionMatrix();
-                renderer.setSize(window.innerWidth, window.innerHeight);
-            });
-        };
-
-        // --- GSAP 動畫 ---
-        const initAnimations = () => {
-            gsap.registerPlugin(ScrollTrigger);
-
-            // 入場動畫
+        // 2. GSAP 入場動畫
+        window.addEventListener('DOMContentLoaded', () => {
             const tl = gsap.timeline();
-            tl.from("h1", { y: 100, opacity: 0, duration: 1.5, ease: "power4.out" })
-              .from("p", { opacity: 0, duration: 1 }, "-=1")
-              .from(".btn-neon", { scale: 0.8, opacity: 0, duration: 0.8, ease: "back.out(1.7)" }, "-=0.5");
+            tl.from(".hero-title", { y: 100, opacity: 0, duration: 1, ease: "power4.out" })
+              .from(".hero-subtitle", { y: 50, opacity: 0, duration: 1, ease: "power4.out" }, "-=0.6")
+              .to(".hero-cta", { opacity: 1, duration: 1 }, "-=0.4");
 
-            // 卡片捲動動畫
-            gsap.from(".glass-card", {
-                scrollTrigger: {
-                    trigger: "#tech",
-                    start: "top 80%",
-                },
-                y: 100,
-                opacity: 0,
-                duration: 1,
-                stagger: 0.2,
-                ease: "power3.out"
-            });
-
-            // 游標邏輯
-            const cursor = document.getElementById('custom-cursor');
-            document.addEventListener('mousemove', (e) => {
-                gsap.to(cursor, { x: e.clientX, y: e.clientY, duration: 0.1 });
-            });
-
-            // 按鈕磁吸效果
-            const magneticButtons = document.querySelectorAll('.magnetic-target');
-            magneticButtons.forEach(btn => {
-                btn.addEventListener('mousemove', (e) => {
-                    const rect = btn.getBoundingClientRect();
-                    const x = e.clientX - rect.left - rect.width / 2;
-                    const y = e.clientY - rect.top - rect.height / 2;
-                    gsap.to(btn, { x: x * 0.3, y: y * 0.3, duration: 0.3 });
-                });
-                btn.addEventListener('mouseleave', () => {
-                    gsap.to(btn, { x: 0, y: 0, duration: 0.5, ease: "elastic.out(1, 0.3)" });
+            // 滾動觸發
+            gsap.registerPlugin(ScrollTrigger);
+            gsap.utils.toArray(".card-reveal").forEach((card, i) => {
+                gsap.from(card, {
+                    scrollTrigger: {
+                        trigger: card,
+                        start: "top 85%",
+                    },
+                    y: 60,
+                    opacity: 0,
+                    duration: 1,
+                    delay: i * 0.2
                 });
             });
-        };
+        });
 
-        window.onload = () => {
-            initThree();
-            initAnimations();
-        };
+        // 3. 磁吸按鈕效果 (Magnetic Pull)
+        const magnets = document.querySelectorAll('.magnetic-wrap');
+        magnets.forEach((wrap) => {
+            const btn = wrap.querySelector('button, a');
+            wrap.addEventListener('mousemove', (e) => {
+                const rect = wrap.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                gsap.to(btn, { x: x * 0.4, y: y * 0.4, duration: 0.3, ease: "power2.out" });
+            });
+            wrap.addEventListener('mouseleave', () => {
+                gsap.to(btn, { x: 0, y: 0, duration: 0.5, ease: "elastic.out(1, 0.3)" });
+            });
+        });
     </script>
 </body>
 </html>
